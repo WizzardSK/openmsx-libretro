@@ -69,6 +69,10 @@ TRIPLE_VENDOR:=w64
 endif
 
 TARGET_TRIPLE:=$(TRIPLE_MACHINE)-$(TRIPLE_VENDOR)-$(TRIPLE_OS)
+ifeq ($(OPENMSX_TARGET_OS),libounce)
+# devkitA64's compilers (Switch 2)
+TARGET_TRIPLE:=aarch64-none-elf
+endif
 
 # Libraries using old autoconf macros don't recognise Android as an OS,
 # so we have to tell those we're building for Linux instead.
@@ -227,6 +231,13 @@ CMAKE_COMMON_FLAGS+=\
 # (the toolchain file looks only inside the NDK's sysroot; SDL3_ttf has to
 # find SDL3 and FreeType in the 3rdparty install prefix, CMAKE_PREFIX_PATH)
 endif
+ifeq ($(OPENMSX_TARGET_OS),libounce)
+# Switch 2: libounce's toolchain file, for a shared object (the core)
+CMAKE_COMMON_FLAGS+=\
+	-DCMAKE_TOOLCHAIN_FILE=$(DEVKITPRO)/libounce/cmake/Switch2.cmake \
+	-DOUNCE_SHARED=ON \
+	-DCMAKE_FIND_ROOT_PATH=$(PWD)/$(INSTALL_DIR)
+endif
 ifeq ($(TRIPLE_OS),mingw32)
 # SDL3 and SDL3_ttf both contain this toolchain file (relative to the source).
 CMAKE_COMMON_FLAGS+=-DCMAKE_TOOLCHAIN_FILE=build-scripts/cmake-toolchain-mingw64-$(TRIPLE_MACHINE).cmake
@@ -328,8 +339,14 @@ MAKEVAR_OVERRIDE_GLEW+=SYSTEM=linux-mingw64
 else
 # The libretro core on Linux gets its GL functions through EGL (see above);
 # macOS keeps GLEW's own way, CGL
-ifneq ($(filter truelinux trueandroid,$(LIBRETRO)$(OPENMSX_TARGET_OS)),)
+ifneq ($(filter truelinux trueandroid truelibounce,$(LIBRETRO)$(OPENMSX_TARGET_OS)),)
 MAKEVAR_OVERRIDE_GLEW+=SYSTEM=linux-egl
+ifeq ($(OPENMSX_TARGET_OS),libounce)
+# Switch 2: GLEW's own shared library is linked with the shared-object specs
+# and nothing else (the frontend has GL); the core takes the static one
+MAKEVAR_OVERRIDE_GLEW:=CC="$(_CC) $(_CFLAGS)" LD="$(_CC) $(_LDFLAGS) $(OUNCE_LDFLAGS)" \
+	SYSTEM=linux-egl LDFLAGS.GL= STRIP=
+endif
 ifeq ($(OPENMSX_TARGET_OS),android)
 # no libGL in the NDK: GLEW's own shared library (built beside the static
 # one the core takes) links Android's EGL and GLES

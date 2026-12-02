@@ -93,6 +93,9 @@ COMPILE_FLAGS:=-pthread
 LDFLAGS:=
 ifneq ($(filter mingw%,$(OPENMSX_TARGET_OS)),)
 LINK_FLAGS:=-pthread
+else ifeq ($(OPENMSX_TARGET_OS),libounce)
+# no libdl: the shared-object specs of switch2vars.sh
+LINK_FLAGS:=-pthread $(OUNCE_LDFLAGS)
 else
 LINK_FLAGS:=-pthread -ldl
 endif
@@ -109,6 +112,10 @@ ifneq ($(filter mingw%,$(OPENMSX_TARGET_OS)),)
 # A DLL exports only what is marked dllexport (retro_*, by libretro.h), and
 # carries winpthread too
 LINK_FLAGS+=-Wl,--no-undefined -static -static-libstdc++ -static-libgcc
+else ifeq ($(OPENMSX_TARGET_OS),libounce)
+# Switch 2: libstdc++ comes with libounce, as a shared library
+COMPILE_FLAGS+=-fPIC
+LINK_FLAGS+=-Wl,--version-script=src/libretro/link.T -Wl,-Bsymbolic
 else ifeq ($(OPENMSX_TARGET_OS),darwin)
 # Two-level namespaces keep the core's symbols its own
 LINK_FLAGS+=-Wl,-exported_symbols_list,src/libretro/exports.txt -Wl,-undefined,error
