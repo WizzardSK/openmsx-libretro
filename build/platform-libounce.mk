@@ -16,3 +16,6 @@ CMAKE_COMPILE_FLAGS+=-fPIC -D__SWITCH2__
 # workflow passes them as OUNCE_CFLAGS, since the build sets its own CFLAGS
 TARGET_FLAGS+=$(OUNCE_CFLAGS)
 CMAKE_COMPILE_FLAGS+=$(OUNCE_CFLAGS)
+CMAKE_COMPILE_FLAGS+=-include $(PWD)/build/libounce/sdl-compat.h
+# Tcl links tclsh, and configure tests link: with the shared-object specs
+3RDPARTY_LDFLAGS:=$(OUNCE_LDFLAGS) $(OUNCE_LIBS)
