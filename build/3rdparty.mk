@@ -343,9 +343,10 @@ ifneq ($(filter truelinux trueandroid truelibounce,$(LIBRETRO)$(OPENMSX_TARGET_O
 MAKEVAR_OVERRIDE_GLEW+=SYSTEM=linux-egl
 ifeq ($(OPENMSX_TARGET_OS),libounce)
 # Switch 2: GLEW's own shared library is linked with the shared-object specs
-# and nothing else (the frontend has GL); the core takes the static one
+# and nothing else (the frontend has GL); the core takes the static one.
+# Its programs (glewinfo) can't be linked there: the libraries only.
 MAKEVAR_OVERRIDE_GLEW:=CC="$(_CC) $(_CFLAGS)" LD="$(_CC) $(_LDFLAGS) $(OUNCE_LDFLAGS)" \
-	SYSTEM=linux-egl LDFLAGS.GL= STRIP=
+	SYSTEM=linux-egl LDFLAGS.GL= STRIP= glew.lib
 endif
 ifeq ($(OPENMSX_TARGET_OS),android)
 # no libGL in the NDK: GLEW's own shared library (built beside the static

@@ -37,7 +37,7 @@ jobs:
             export LIBRETRO=true
             M="OPENMSX_TARGET_CPU=aarch64 OPENMSX_TARGET_OS=libounce OPENMSX_FLAVOUR=opt PYTHON=python3"
             if [ "$CACHED" != true ]; then
-              make 3rdparty $M -j$(nproc) > 3rd.log 2>&1 || { grep -nE "rror|No rule|not found|unsupported|Unsupported" 3rd.log | head -80; tail -80 3rd.log; exit 1; }
+              make 3rdparty $M -k -j$(nproc) > 3rd.log 2>&1 || { grep -nE "rror:|\*\*\*|No rule|not found|nsupported" 3rd.log | grep -v "^[0-9]*:checking" | head -80; tail -30 3rd.log; exit 1; }
             fi
             make $M OPENMSX_STRIP=false 3RDPARTY_FLAG=true -k -j$(nproc) > make.log 2>&1; rc=$?
             grep -E "error:" make.log | sort | uniq -c | sort -rn | cut -c1-230 | head -120
