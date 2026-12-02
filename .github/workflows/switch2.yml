@@ -30,7 +30,7 @@ jobs:
             for v in CC CXX AR CFLAGS CPPFLAGS CXXFLAGS LDFLAGS LIBS; do echo "$v=${!v}"; done
             find $DEVKITPRO -name khrplatform.h -o -name egl.h -o -name "libEGL*" -o -name "libGLES*" | head
             export CC CXX AR
-            # the host compiler builds pkg-config: switch2vars.sh's flags go
+            # the host compiler builds pkg-config: the toolchain flags go
             # to the target only
             export OUNCE_CFLAGS="$CFLAGS $CPPFLAGS" OUNCE_LDFLAGS="$LDFLAGS" OUNCE_LIBS="$LIBS"
             unset CFLAGS CPPFLAGS CXXFLAGS LDFLAGS LIBS
