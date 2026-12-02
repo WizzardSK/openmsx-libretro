@@ -19,3 +19,7 @@ CMAKE_COMPILE_FLAGS+=$(OUNCE_CFLAGS)
 CMAKE_COMPILE_FLAGS+=-include $(PWD)/build/libounce/sdl-compat.h
 # Tcl links tclsh, and configure tests link: with the shared-object specs
 3RDPARTY_LDFLAGS:=$(OUNCE_LDFLAGS) $(OUNCE_LIBS)
+# The core's own sources: POSIX that newlib hides behind -std=c++23 (fileno,
+# fdopen, mkstemp, setenv), the headers it lacks (build/libounce/include),
+# no RTLD_NOLOAD (Dear ImGui's GL loader)
+COMPILE_FLAGS+=-D_GNU_SOURCE -I$(PWD)/build/libounce/include -DRTLD_NOLOAD=0

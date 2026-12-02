@@ -9,6 +9,7 @@
 #include <pwd.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+#include <termios.h>
 #include <unistd.h>
 
 extern "C" {
@@ -24,6 +25,13 @@ mode_t umask(mode_t) { return 022; }
 int mkfifo(const char*, mode_t) { errno = ENOSYS; return -1; }
 int pipe(int*) { errno = ENOSYS; return -1; }
 int execvp(const char*, char* const*) { errno = ENOSYS; return -1; }
+
+// no serial ports (build/libounce/include/sys/termios.h)
+int tcgetattr(int, struct termios*) { errno = ENOTTY; return -1; }
+int tcsetattr(int, int, const struct termios*) { errno = ENOTTY; return -1; }
+int tcflush(int, int) { errno = ENOTTY; return -1; }
+int cfsetispeed(struct termios*, speed_t) { return 0; }
+int cfsetospeed(struct termios*, speed_t) { return 0; }
 
 }
 

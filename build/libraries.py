@@ -516,7 +516,7 @@ class TCL(Library):
 				'static link flags'
 				)
 			if platform == 'libounce' and flags is not None:
-				# Switch 2: no libdl (libounce has dlopen), and zlib is
+				# Switch 2: there is no libdl, and zlib is
 				# the one in the 3rd party install
 				flags = ' '.join(
 					'-L%s/lib -lz' % distroRoot if flag == '-lz' else flag
