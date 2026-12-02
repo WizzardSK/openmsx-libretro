@@ -136,6 +136,11 @@ SDL3_LIBRETRO_FLAGS:=\
 	-DSDL_LIBUDEV=OFF \
 	-DSDL_DBUS=OFF \
 	-DSDL_IBUS=OFF
+ifeq ($(OPENMSX_TARGET_OS),libounce)
+# Switch 2: libounce's toolchain is a generic one, and SDL's only port with
+# threads that fits is Unix's (pthreads, newlib)
+SDL3_LIBRETRO_FLAGS+=-DUNIX=ON
+endif
 ifeq ($(OPENMSX_TARGET_OS),android)
 # SDL's Android glue (SDL_android.c) calls its joystick code
 SDL3_LIBRETRO_FLAGS:=$(filter-out -DSDL_JOYSTICK=OFF,$(SDL3_LIBRETRO_FLAGS))
@@ -293,6 +298,12 @@ $(BUILD_DIR)/$(PACKAGE_PNG)/Makefile: \
 		LDFLAGS="$(_LDFLAGS) -L$(PWD)/$(INSTALL_DIR)/lib"
 
 # Configure FreeType.
+CONFIGURE_OVERRIDE_FREETYPE:=
+ifeq ($(OPENMSX_TARGET_OS),libounce)
+# the toolchain's pkg-config path has more libraries than are built here
+CONFIGURE_OVERRIDE_FREETYPE+=--without-harfbuzz --without-brotli --without-bzip2 --without-png
+endif
+
 $(BUILD_DIR)/$(PACKAGE_FREETYPE)/Makefile: \
   $(SOURCE_DIR)/$(PACKAGE_FREETYPE)/.extracted \
   $(call installdeps,PKG_CONFIG)
@@ -300,6 +311,7 @@ $(BUILD_DIR)/$(PACKAGE_FREETYPE)/Makefile: \
 	cd $(@D) && $(PWD)/$(<D)/configure \
 		--disable-shared \
 		--without-zlib \
+		$(CONFIGURE_OVERRIDE_FREETYPE) \
 		--host=$(TARGET_TRIPLE) \
 		--prefix=$(PWD)/$(INSTALL_DIR) \
 		--libdir=$(PWD)/$(INSTALL_DIR)/lib \
@@ -376,6 +388,10 @@ else
 TCL_OS:=unix
 endif
 CONFIGURE_OVERRIDE_TCL:=
+ifeq ($(OPENMSX_TARGET_OS),libounce)
+# newlib: see the header
+CONFIGURE_OVERRIDE_TCL+=CPPFLAGS="-include $(PWD)/build/libounce/tcl-compat.h"
+endif
 ifeq ($(OPENMSX_TARGET_OS),android)
 # nl_langinfo was introduced in API version 26, but for some reason configure
 # detects it on older API versions as well.
