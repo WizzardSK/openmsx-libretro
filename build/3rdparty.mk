@@ -388,9 +388,13 @@ else
 TCL_OS:=unix
 endif
 CONFIGURE_OVERRIDE_TCL:=
+TCL_AFTER_CONFIGURE:=true
 ifeq ($(OPENMSX_TARGET_OS),libounce)
 # newlib: see the header
 CONFIGURE_OVERRIDE_TCL+=CPPFLAGS="-include $(PWD)/build/libounce/tcl-compat.h"
+# Switch 2: the library only; tclsh can't be linked there (the core brings
+# the POSIX functions newlib lacks, src/libretro/LibounceStubs.cc)
+TCL_AFTER_CONFIGURE:=$(PYTHON) $(PWD)/build/libounce/tcl_no_tclsh.py Makefile
 endif
 ifeq ($(OPENMSX_TARGET_OS),android)
 # nl_langinfo was introduced in API version 26, but for some reason configure
@@ -416,6 +420,7 @@ $(BUILD_DIR)/$(PACKAGE_TCL)/Makefile: \
 		$(CONFIGURE_OVERRIDE_TCL) \
 		CFLAGS="$(_CFLAGS)" \
 		LDFLAGS="$(_LDFLAGS)"
+	cd $(@D) && $(TCL_AFTER_CONFIGURE)
 
 # Configure Ogg, Vorbis and Theora for Laserdisc emulation.
 
