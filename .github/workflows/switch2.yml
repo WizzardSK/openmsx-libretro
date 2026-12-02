@@ -27,7 +27,9 @@ jobs:
             git config --global --add safe.directory "*"
             export OUNCE_SHARED=1
             source $DEVKITPRO/switch2vars.sh
-            env | grep -E "^(CC|CXX|CFLAGS|CPPFLAGS|CXXFLAGS|LDFLAGS|LIBS)="
+            for v in CC CXX AR CFLAGS CPPFLAGS CXXFLAGS LDFLAGS LIBS; do echo "$v=${!v}"; done
+            find $DEVKITPRO -name khrplatform.h -o -name egl.h -o -name "libEGL*" -o -name "libGLES*" | head
+            export CC CXX AR
             # the host compiler builds pkg-config: switch2vars.sh's flags go
             # to the target only
             export OUNCE_CFLAGS="$CFLAGS $CPPFLAGS" OUNCE_LDFLAGS="$LDFLAGS" OUNCE_LIBS="$LIBS"
