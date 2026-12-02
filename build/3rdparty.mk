@@ -392,6 +392,9 @@ TCL_AFTER_CONFIGURE:=true
 ifeq ($(OPENMSX_TARGET_OS),libounce)
 # newlib: see the header
 CONFIGURE_OVERRIDE_TCL+=CPPFLAGS="-include $(PWD)/build/libounce/tcl-compat.h"
+# configure can't run its tests there and would bring its own strtoul and
+# strtod, which clash with newlib's in the link
+CONFIGURE_OVERRIDE_TCL+=tcl_cv_strtoul_unbroken=ok tcl_cv_strtod_unbroken=ok tcl_cv_strtod_buggy=ok
 # Switch 2: the library only; tclsh can't be linked there (the core brings
 # the POSIX functions newlib lacks, src/libretro/LibounceStubs.cc)
 TCL_AFTER_CONFIGURE:=$(PYTHON) $(PWD)/build/libounce/tcl_no_tclsh.py Makefile

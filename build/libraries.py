@@ -509,12 +509,21 @@ class TCL(Library):
 				'dynamic link flags'
 				)
 		else:
-			return cls.evalTclConfigExpr(
+			flags = cls.evalTclConfigExpr(
 				platform,
 				distroRoot,
 				'${TCL_EXEC_PREFIX}/lib/${TCL_LIB_FILE} ${TCL_LIBS}',
 				'static link flags'
 				)
+			if platform == 'libounce' and flags is not None:
+				# Switch 2: no libdl (libounce has dlopen), and zlib is
+				# the one in the 3rd party install
+				flags = ' '.join(
+					'-L%s/lib -lz' % distroRoot if flag == '-lz' else flag
+					for flag in flags.split()
+					if flag != '-ldl'
+					)
+			return flags
 
 	@classmethod
 	def getVersion(cls, platform, linkStatic, distroRoot):
