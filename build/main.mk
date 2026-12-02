@@ -95,7 +95,7 @@ ifneq ($(filter mingw%,$(OPENMSX_TARGET_OS)),)
 LINK_FLAGS:=-pthread
 else ifeq ($(OPENMSX_TARGET_OS),libounce)
 # no libdl: the shared-object specs of switch2vars.sh
-LINK_FLAGS:=-pthread $(OUNCE_LDFLAGS)
+LINK_FLAGS:=-pthread $(OUNCE_LDFLAGS) $(OUNCE_LIBS)
 else
 LINK_FLAGS:=-pthread -ldl
 endif

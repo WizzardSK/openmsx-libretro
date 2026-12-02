@@ -21,13 +21,17 @@ jobs:
           key: 3rdparty-libounce-${{ hashFiles('build/3rdparty.mk', 'build/packages.py', 'build/3rdparty/*.diff', 'build/platform-libounce.mk') }}
       - name: Build
         run: |
-          docker run --rm --user root -v "$PWD":/src -w /src -e CACHED=${{ steps.cache.outputs.cache-hit }} \
+          docker run --rm --user root -v "$PWD":/src -w /src -v /etc/ssl/certs:/etc/ssl/certs:ro \
+            -e SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt -e CACHED=${{ steps.cache.outputs.cache-hit }} \
             reallibretroretroarch/libretro-build-libounce-devkitpro bash -c '
             git config --global --add safe.directory "*"
+            export OUNCE_SHARED=1
             source $DEVKITPRO/switch2vars.sh
-            echo "CC=$CC CXX=$CXX"; echo "CFLAGS=$CFLAGS"; echo "CXXFLAGS=$CXXFLAGS"; echo "LDFLAGS=$LDFLAGS"
-            export OUNCE_CFLAGS="$CFLAGS" OUNCE_LDFLAGS="$LDFLAGS"
-            unset CFLAGS CXXFLAGS LDFLAGS
+            env | grep -E "^(CC|CXX|CFLAGS|CPPFLAGS|CXXFLAGS|LDFLAGS|LIBS)="
+            # the host compiler builds pkg-config: switch2vars.sh's flags go
+            # to the target only
+            export OUNCE_CFLAGS="$CFLAGS $CPPFLAGS" OUNCE_LDFLAGS="$LDFLAGS" OUNCE_LIBS="$LIBS"
+            unset CFLAGS CPPFLAGS CXXFLAGS LDFLAGS LIBS
             export LIBRETRO=true
             M="OPENMSX_TARGET_CPU=aarch64 OPENMSX_TARGET_OS=libounce OPENMSX_FLAVOUR=opt PYTHON=python3"
             if [ "$CACHED" != true ]; then
