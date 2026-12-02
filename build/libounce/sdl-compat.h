@@ -3,8 +3,10 @@
 #ifndef OPENMSX_LIBOUNCE_SDL_COMPAT_H
 #define OPENMSX_LIBOUNCE_SDL_COMPAT_H
 
-/* linked statically, no dynamic API */
-#define SDL_DYNAMIC_API 0
+/* linked statically, no dynamic API: SDL_dynapi.h turns it off for this
+ * (clang's thread-safety annotations, nothing to GCC) and refuses
+ * SDL_DYNAMIC_API itself */
+#define SDL_THREAD_SAFETY_ANALYSIS 1
 
 #include <dlfcn.h>
 #include <errno.h>

@@ -2,6 +2,8 @@
  * Unix port expects and newlib leaves out. */
 #include <sys/types.h>
 #include <errno.h>
+#include <string.h>
+#include <netinet/in.h>
 
 /* newlib has strlcpy: fake-rfc2553.c must not define its own */
 #define HAVE_STRLCPY 1
@@ -13,3 +15,8 @@ static inline int mknod(const char *path, mode_t mode, dev_t dev)
 	errno = ENOSYS;
 	return -1;
 }
+
+/* newlib's netinet/in.h lacks it */
+#ifndef IN6_ARE_ADDR_EQUAL
+#define IN6_ARE_ADDR_EQUAL(a, b) (memcmp((a), (b), sizeof(struct in6_addr)) == 0)
+#endif
