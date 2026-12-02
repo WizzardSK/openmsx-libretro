@@ -3,7 +3,10 @@
 #include <sys/types.h>
 #include <errno.h>
 #include <string.h>
+/* (configure's preprocessor checks run without libounce's include path) */
+#if __has_include(<netinet/in.h>)
 #include <netinet/in.h>
+#endif
 
 /* newlib has strlcpy: fake-rfc2553.c must not define its own */
 #define HAVE_STRLCPY 1
