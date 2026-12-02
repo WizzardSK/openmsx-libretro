@@ -213,8 +213,9 @@ class GL(Library):
 	def getHeaders(cls, platform):
 		if platform == 'darwin':
 			return ('<OpenGL/gl.h>', )
-		elif platform == 'android':
-			# no desktop GL headers in the NDK: GLEW's (the libretro core)
+		elif platform in ('android', 'libounce'):
+			# no desktop GL headers in the NDK or libounce: GLEW's (the
+			# libretro core)
 			return ('<GL/glew.h>', )
 		else:
 			return ('<GL/gl.h>', )
@@ -223,6 +224,9 @@ class GL(Library):
 	def getCompileFlags(cls, platform, linkStatic, distroRoot):
 		if platform in ('netbsd', 'openbsd'):
 			return '-isystem /usr/X11R6/include -isystem /usr/X11R7/include'
+		elif platform == 'libounce' and distroRoot is not None:
+			# GLEW's headers, in the 3rd party install
+			return '-isystem %s/include' % distroRoot
 		else:
 			return super().getCompileFlags(
 				platform, linkStatic, distroRoot
@@ -236,6 +240,9 @@ class GL(Library):
 			return '-lopengl32'
 		elif platform in ('netbsd', 'openbsd'):
 			return '-L/usr/X11R6/lib -L/usr/X11R7/lib -lGL'
+		elif platform == 'libounce':
+			# Switch 2: the frontend has GL, nothing to link
+			return ''
 		elif platform == 'android':
 			# the libretro core: GL 1.1 entry points from Android's GLES
 			# (never called: its Android build has only the Software output)
