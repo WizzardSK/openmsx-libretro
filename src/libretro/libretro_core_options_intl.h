@@ -6172,12 +6172,12 @@ struct retro_core_options_v2 options_bg = {
 /* RETRO_LANGUAGE_CA */
 
 #define CATEGORY_SYSTEM_LABEL_CA "Sistema"
-#define CATEGORY_SYSTEM_INFO_0_CA NULL
+#define CATEGORY_SYSTEM_INFO_0_CA "L'ordinador MSX i els cartutxos a les seves ranures. Els canvis s'apliquen quan es torna a carregar el contingut."
 #define CATEGORY_VIDEO_LABEL_CA "Vídeo"
-#define CATEGORY_VIDEO_INFO_0_CA NULL
+#define CATEGORY_VIDEO_INFO_0_CA "La mida i la vora de la imatge."
 #define OPENMSX_MACHINE_LABEL_CA "Màquina (Cal reiniciar)"
 #define OPENMSX_MACHINE_LABEL_CAT_CA "Màquina"
-#define OPENMSX_MACHINE_INFO_0_CA NULL
+#define OPENMSX_MACHINE_INFO_0_CA "L'ordinador MSX que cal emular. Les màquines C-BIOS no necessiten res més; una màquina real requereix les seves ROM de sistema a <system>/openmsx/share/systemroms; en cas contrari, s'iniciarà un MSX2+ basat en C-BIOS. A Europa i al Regne Unit, el funcionament és a 50 Hz."
 #define OPTION_VAL_C_BIOS_MSX1_CA NULL
 #define OPTION_VAL_C_BIOS_MSX1_EU_CA "C-BIOS MSX1 (Europa)"
 #define OPTION_VAL_C_BIOS_MSX1_JP_CA "C-BIOS MSX1 (Japó)"
@@ -6187,56 +6187,56 @@ struct retro_core_options_v2 options_bg = {
 #define OPTION_VAL_C_BIOS_MSX2_OPENMSX_MACHINE_CA NULL
 #define OPTION_VAL_C_BIOS_MSX2_EU_OPENMSX_MACHINE_CA "C-BIOS MSX2+ (Europa)"
 #define OPTION_VAL_C_BIOS_MSX2_JP_OPENMSX_MACHINE_CA "C-BIOS MSX2+ (Japó)"
-#define OPTION_VAL_PHILIPS_VG_8020_CA NULL
-#define OPTION_VAL_SONY_HB_75P_CA NULL
-#define OPTION_VAL_TOSHIBA_HX_10_CA NULL
-#define OPTION_VAL_YAMAHA_CX5M_CA NULL
-#define OPTION_VAL_PHILIPS_NMS_8245_CA NULL
-#define OPTION_VAL_PHILIPS_NMS_8250_CA NULL
-#define OPTION_VAL_SONY_HB_F700P_CA NULL
-#define OPTION_VAL_SONY_HB_F1XD_CA NULL
-#define OPTION_VAL_SONY_HB_F1XV_CA NULL
-#define OPTION_VAL_PANASONIC_FS_A1WSX_CA NULL
-#define OPTION_VAL_PANASONIC_FS_A1ST_CA NULL
-#define OPTION_VAL_PANASONIC_FS_A1GT_CA NULL
+#define OPTION_VAL_PHILIPS_VG_8020_CA "Philips VG-8020 (MSX1, Europa)"
+#define OPTION_VAL_SONY_HB_75P_CA "Sony HB-75P (MSX1, Europa)"
+#define OPTION_VAL_TOSHIBA_HX_10_CA "Toshiba HX-10 (MSX1, Regne Unit)"
+#define OPTION_VAL_YAMAHA_CX5M_CA "Yamaha CX5M (MSX1, Europa)"
+#define OPTION_VAL_PHILIPS_NMS_8245_CA "Philips NMS 8245 (MSX2, Europa)"
+#define OPTION_VAL_PHILIPS_NMS_8250_CA "Philips NMS 8250 (MSX2, Europa)"
+#define OPTION_VAL_SONY_HB_F700P_CA "Sony HB-700P (MSX2, Europa)"
+#define OPTION_VAL_SONY_HB_F1XD_CA "Sony HB-F1XD (MSX2, Japó)"
+#define OPTION_VAL_SONY_HB_F1XV_CA "Sony HB-F1XV (MSX2+, Japó)"
+#define OPTION_VAL_PANASONIC_FS_A1WSX_CA "Panasonic FS-A1WSX (MSX2+, Japó)"
+#define OPTION_VAL_PANASONIC_FS_A1ST_CA "Panasonic FS-A1ST (turbo R, Japó)"
+#define OPTION_VAL_PANASONIC_FS_A1GT_CA "Panasonic FS-A1GT (turbo R, Japó)"
 #define OPENMSX_SCALE_LABEL_CA "Resolució"
-#define OPENMSX_SCALE_INFO_0_CA NULL
+#define OPENMSX_SCALE_INFO_0_CA "La mida a la qual openMSX dibuixa la imatge, incloent-hi les vores: 320x240 multiplicat per aquest valor. S'ajusta automàticament al mode de pantalla: 1x per als modes de 256 píxels d'amplada, i 2x per als de 512 píxels d'amplada i els entrellaçats."
 #define OPTION_VAL_AUTO_CA "Automàtic"
 #define OPTION_VAL_1_CA NULL
 #define OPTION_VAL_2_CA NULL
 #define OPTION_VAL_3_CA NULL
 #define OPTION_VAL_4_CA NULL
 #define OPENMSX_VIDEO_OUTPUT_LABEL_CA "Sortida de vídeo (Cal reiniciar)"
-#define OPENMSX_VIDEO_OUTPUT_INFO_0_CA NULL
+#define OPENMSX_VIDEO_OUTPUT_INFO_0_CA "El programari lliura la imatge a RetroArch en forma de píxels, independentment del controlador de vídeo. L'OpenGL realitza el dibuix mitjançant el context OpenGL de RetroArch (els controladors de vídeo «gl» o «glcore»), tot emprant els escaladors i efectes propis d'openMSX."
 #define OPTION_VAL_SOFTWARE_CA "Programari"
 #define OPTION_VAL_OPENGL_CA NULL
 #define OPENMSX_CROP_OVERSCAN_LABEL_CA "Retallar el sobreescaneig"
-#define OPENMSX_CROP_OVERSCAN_INFO_0_CA NULL
+#define OPENMSX_CROP_OVERSCAN_INFO_0_CA "Mostra només la part de la pantalla on l'MSX visualitza el contingut, sense la vora; la mida depèn del mode de pantalla."
 #define OPENMSX_PIXEL_ASPECT_LABEL_CA "Relació d'aspecte dels píxels"
-#define OPENMSX_PIXEL_ASPECT_INFO_0_CA NULL
+#define OPENMSX_PIXEL_ASPECT_INFO_0_CA "TV: la imatge té la mateixa amplada que en un televisor, tal com la mostra l'openMSX. Quadrat: cada píxel té la mateixa amplada que alçada."
 #define OPTION_VAL_TV_CA NULL
 #define OPTION_VAL_SQUARE_CA "Quadrat"
 #define OPENMSX_EXT1_LABEL_CA "Extensió 1 (Cal reiniciar)"
-#define OPENMSX_EXT1_INFO_0_CA NULL
+#define OPENMSX_EXT1_INFO_0_CA "Un cartutx o dispositiu en una ranura lliure, com ara l'opció `-ext` d'openMSX. Alguns requereixen que els seus fitxers ROM es trobin a `<system>/openmsx/share/systemroms`."
 #define OPTION_VAL_NONE_CA "Cap"
 #define OPTION_VAL_2ND_PSG_CA "2n PSG"
 #define OPTION_VAL_ADVRAM_CA NULL
 #define OPTION_VAL_MEGARAM_2MB_CA NULL
 #define OPTION_VAL_ASCII_MSX_DOS2_CA "ASCII Japonès MSX-DOS2"
-#define OPTION_VAL_ASCII_JAPANESE_MSX_WRITE_CA NULL
-#define OPTION_VAL_ASCII_JAPANESE_MSX_WRITE_II_CA NULL
+#define OPTION_VAL_ASCII_JAPANESE_MSX_WRITE_CA "MSX-Write japonès de ASCII"
+#define OPTION_VAL_ASCII_JAPANESE_MSX_WRITE_II_CA "MSX-Write II japonès de ASCII"
 #define OPTION_VAL_MSXDOS2_CA NULL
 #define OPTION_VAL_AVT_DPF_550_CA NULL
 #define OPTION_VAL_MU_PACK_CA NULL
-#define OPTION_VAL_CASIO_KB_10_CA NULL
-#define OPTION_VAL_CASIO_KB_7_CA NULL
+#define OPTION_VAL_CASIO_KB_10_CA "Mòdul d'expansió KB-10 de Casio"
+#define OPTION_VAL_CASIO_KB_7_CA "Mòdul d'expansió KB-7 de Casio"
 #define OPTION_VAL_CHECKMARK_FM_STEREO_PAK_CA NULL
 #define OPTION_VAL_COMPUTER_MATES_DISK_INTERFACE_CA NULL
 #define OPTION_VAL_ROM_HUNTER_MK2_CA NULL
 #define OPTION_VAL_DEBUGDEVICE_CA "Dispositiu de depuració"
 #define OPTION_VAL_DDX_3_0_CA NULL
 #define OPTION_VAL_MEGARAM_CA NULL
-#define OPTION_VAL_MEGARAM_DISK_CA NULL
+#define OPTION_VAL_MEGARAM_DISK_CA "Digital Design MegaRAM"
 #define OPTION_VAL_SMXWIFI_CA NULL
 #define OPTION_VAL_EPSON_CHAKKARI_COPY_CA NULL
 #define OPTION_VAL_ESE_RAMDISK_CA NULL
@@ -6246,9 +6246,9 @@ struct retro_core_options_v2 options_bg = {
 #define OPTION_VAL_FAC_MIDI_INTERFACE_CA "Interfície FAC MIDI"
 #define OPTION_VAL_RS232_CA NULL
 #define OPTION_VAL_AUDIO_CA NULL
-#define OPTION_VAL_AUDIO2_CA NULL
+#define OPTION_VAL_AUDIO2_CA "MSX-AUDIO 2 genèric (conversions alternes)"
 #define OPTION_VAL_GRADIENTE_CT_80E_CA NULL
-#define OPTION_VAL_ASCII16_X_MAPPER_XL_CA NULL
+#define OPTION_VAL_ASCII16_X_MAPPER_XL_CA "ASCII16-X Asignador XL de Grauw"
 #define OPTION_VAL_HIRESTIMER_CA NULL
 #define OPTION_VAL_HITACHI_MPC_310H_CA NULL
 #define OPTION_VAL_JUN_SOFT_DALSORI_R2_CA NULL
@@ -6259,11 +6259,11 @@ struct retro_core_options_v2 options_bg = {
 #define OPTION_VAL_SCC_OPENMSX_EXT1_CA NULL
 #define OPTION_VAL_KONAMI_SD_SNATCHER_SOUND_CARTRIDGE_CA NULL
 #define OPTION_VAL_KONAMI_SNATCHER_SOUND_CARTRIDGE_CA NULL
-#define OPTION_VAL_LASCOM_KANJI_CA NULL
+#define OPTION_VAL_LASCOM_KANJI_CA "Cartutx ROM de kanjis de Lascom"
 #define OPTION_VAL_OPL3CARTRIDGE_MOONSOUND_COMPATIBLE_CA NULL
 #define OPTION_VAL_OPL3CARTRIDGE_CA NULL
 #define OPTION_VAL_MIDI_INTERFACE_3_CA NULL
-#define OPTION_VAL_KONAMI_ULTIMATE_COLLECTION_CA NULL
+#define OPTION_VAL_KONAMI_ULTIMATE_COLLECTION_CA "Manuel Pazos Konami Ultimate Collection versió 3"
 #define OPTION_VAL_MEGAFLASHROM_SCC_CA NULL
 #define OPTION_VAL_MEGAFLASHROM_SCC_OPENMSX_EXT1_CA NULL
 #define OPTION_VAL_MEGAFLASHROM_SCC_SD_CA NULL
@@ -6277,7 +6277,7 @@ struct retro_core_options_v2 options_bg = {
 #define OPTION_VAL_GOUDA_SCSI_CA NULL
 #define OPTION_VAL_MSXPI_CA NULL
 #define OPTION_VAL_OPL3CARTRIDGE2_MONO_CA NULL
-#define OPTION_VAL_OPL3CARTRIDGE2_STEREO_CA NULL
+#define OPTION_VAL_OPL3CARTRIDGE2_STEREO_CA "MSXpro OPL3 Cartridge v2 (estèreo)"
 #define OPTION_VAL_NATIONAL_CF_SM003_CA NULL
 #define OPTION_VAL_NEOS_MA_20R_CA NULL
 #define OPTION_VAL_NEOS_MA_20V_CA NULL
@@ -6295,7 +6295,7 @@ struct retro_core_options_v2 options_bg = {
 #define OPTION_VAL_BOOSTED_AUDIO_CA NULL
 #define OPTION_VAL_MUSICAL_MEMORY_MAPPER_CA NULL
 #define OPTION_VAL_POPOLON_SOUND_CARTRIDGE_CA NULL
-#define OPTION_VAL_PROGRAMMABLEDEVICE_CA NULL
+#define OPTION_VAL_PROGRAMMABLEDEVICE_CA "Dispositiu programable PVM"
 #define OPTION_VAL_RAM16K_CA NULL
 #define OPTION_VAL_RAM32K_CA NULL
 #define OPTION_VAL_RAM64K_CA NULL
