@@ -3133,7 +3133,7 @@ struct retro_core_options_v2 options_ast = {
 #define OPTION_VAL_PANASONIC_FS_A1WSX_BE NULL
 #define OPTION_VAL_PANASONIC_FS_A1ST_BE NULL
 #define OPTION_VAL_PANASONIC_FS_A1GT_BE NULL
-#define OPENMSX_SCALE_LABEL_BE NULL
+#define OPENMSX_SCALE_LABEL_BE "Раздзяляльнасць"
 #define OPENMSX_SCALE_INFO_0_BE NULL
 #define OPTION_VAL_AUTO_BE "Аўта"
 #define OPTION_VAL_1_BE NULL
@@ -15370,12 +15370,12 @@ struct retro_core_options_v2 options_da = {
 /* RETRO_LANGUAGE_DE */
 
 #define CATEGORY_SYSTEM_LABEL_DE NULL
-#define CATEGORY_SYSTEM_INFO_0_DE NULL
+#define CATEGORY_SYSTEM_INFO_0_DE "Der MSX-Rechner und die Module in seinen Steckplätzen. Änderungen werden beim nächsten Laden des Inhalts wirksam."
 #define CATEGORY_VIDEO_LABEL_DE NULL
-#define CATEGORY_VIDEO_INFO_0_DE NULL
-#define OPENMSX_MACHINE_LABEL_DE NULL
-#define OPENMSX_MACHINE_LABEL_CAT_DE NULL
-#define OPENMSX_MACHINE_INFO_0_DE NULL
+#define CATEGORY_VIDEO_INFO_0_DE "Die Größe des Bildes und seines Randes."
+#define OPENMSX_MACHINE_LABEL_DE "Rechner (Neustart)"
+#define OPENMSX_MACHINE_LABEL_CAT_DE "Rechner"
+#define OPENMSX_MACHINE_INFO_0_DE "Der zu emulierende MSX-Rechner. Für C-BIOS-Rechner sind keine weiteren Dateien nötig; für ein echtes Modell werden dessen System-ROMs unter <system>/openmsx/share/systemroms benötigt. Fehlen sie, startet stattdessen C-BIOS MSX2+. Modelle für Europa und Großbritannien laufen mit 50 Hz."
 #define OPTION_VAL_C_BIOS_MSX1_DE NULL
 #define OPTION_VAL_C_BIOS_MSX1_EU_DE "C-BIOS MSX1 (Europa)"
 #define OPTION_VAL_C_BIOS_MSX1_JP_DE NULL
@@ -15398,26 +15398,26 @@ struct retro_core_options_v2 options_da = {
 #define OPTION_VAL_PANASONIC_FS_A1ST_DE NULL
 #define OPTION_VAL_PANASONIC_FS_A1GT_DE NULL
 #define OPENMSX_SCALE_LABEL_DE "Auflösung"
-#define OPENMSX_SCALE_INFO_0_DE NULL
+#define OPENMSX_SCALE_INFO_0_DE "Die Größe, in der openMSX das Bild einschließlich des Randes zeichnet: 320x240 multipliziert mit diesem Faktor. „Automatisch“ richtet sich nach dem Bildschirmmodus: 1× für Modi mit 256 Pixel Breite, 2× für Modi mit 512 Pixel Breite und für Interlace-Modi."
 #define OPTION_VAL_AUTO_DE NULL
 #define OPTION_VAL_1_DE "1× (320 × 240)"
 #define OPTION_VAL_2_DE "2× (640 × 480)"
 #define OPTION_VAL_3_DE "3× (960 × 720)"
 #define OPTION_VAL_4_DE "4× (1280 × 960)"
 #define OPENMSX_VIDEO_OUTPUT_LABEL_DE "Videoausgabe (Neustart)"
-#define OPENMSX_VIDEO_OUTPUT_INFO_0_DE NULL
+#define OPENMSX_VIDEO_OUTPUT_INFO_0_DE "„Software“ übergibt das Bild als Pixel an RetroArch, unabhängig vom Videotreiber. „OpenGL“ zeichnet über den OpenGL-Kontext von RetroArch (Videotreiber gl oder glcore) und verwendet die eigenen Skalierer und Effekte von openMSX."
 #define OPTION_VAL_SOFTWARE_DE NULL
 #define OPTION_VAL_OPENGL_DE NULL
 #define OPENMSX_CROP_OVERSCAN_LABEL_DE "Overscan zuschneiden"
-#define OPENMSX_CROP_OVERSCAN_INFO_0_DE NULL
+#define OPENMSX_CROP_OVERSCAN_INFO_0_DE "Zeigt nur den vom MSX genutzten Teil des Bildschirms ohne Rand. Die Größe richtet sich nach dem Bildschirmmodus."
 #define OPENMSX_PIXEL_ASPECT_LABEL_DE "Pixel-Seitenverhältnis"
 #define OPENMSX_PIXEL_ASPECT_INFO_0_DE "TV: Das Bild ist so breit wie auf einem Fernseher, wie es openMSX darstellt. Square: Jedes Pixel ist so breit wie hoch."
 #define OPTION_VAL_TV_DE NULL
-#define OPTION_VAL_SQUARE_DE NULL
-#define OPENMSX_EXT1_LABEL_DE NULL
-#define OPENMSX_EXT1_INFO_0_DE NULL
+#define OPTION_VAL_SQUARE_DE "Quadratisch"
+#define OPENMSX_EXT1_LABEL_DE "Erweiterung 1 (Neustart)"
+#define OPENMSX_EXT1_INFO_0_DE "Ein Modul oder Gerät in einem freien Steckplatz, entsprechend der Option -ext von openMSX. Einige benötigen ihre ROMs unter <system>/openmsx/share/systemroms."
 #define OPTION_VAL_NONE_DE "Nein"
-#define OPTION_VAL_2ND_PSG_DE NULL
+#define OPTION_VAL_2ND_PSG_DE "2. PSG"
 #define OPTION_VAL_ADVRAM_DE NULL
 #define OPTION_VAL_MEGARAM_2MB_DE "Ademir Carchano MegaRAM (Jubiläumsausgabe)"
 #define OPTION_VAL_ASCII_MSX_DOS2_DE "ASCII-Japanisch MSX-DOS2"
@@ -39898,54 +39898,54 @@ struct retro_core_options_v2 options_ja = {
 /* RETRO_LANGUAGE_KO */
 
 #define CATEGORY_SYSTEM_LABEL_KO "시스템"
-#define CATEGORY_SYSTEM_INFO_0_KO NULL
+#define CATEGORY_SYSTEM_INFO_0_KO "MSX 머신과 슬롯의 카트리지를 설정합니다. 변경 사항은 콘텐츠를 다시 불러올 때 적용됩니다."
 #define CATEGORY_VIDEO_LABEL_KO "비디오"
-#define CATEGORY_VIDEO_INFO_0_KO NULL
-#define OPENMSX_MACHINE_LABEL_KO NULL
-#define OPENMSX_MACHINE_LABEL_CAT_KO NULL
-#define OPENMSX_MACHINE_INFO_0_KO NULL
+#define CATEGORY_VIDEO_INFO_0_KO "화면과 테두리의 크기를 설정합니다."
+#define OPENMSX_MACHINE_LABEL_KO "머신 (재시작 필요)"
+#define OPENMSX_MACHINE_LABEL_CAT_KO "머신"
+#define OPENMSX_MACHINE_INFO_0_KO "에뮬레이트할 MSX 컴퓨터를 설정합니다. C-BIOS 머신들은 특별한 파일이 필요하지 않습니다. 실제 머신들은 <system>/openmsx/share/systemroms 경로에 시스템 ROM 파일이 있어야 하며, 없을 경우 C-BIOS MSX2+가 대신 실행됩니다. 유럽과 영국 머신들은 50Hz로 실행됩니다."
 #define OPTION_VAL_C_BIOS_MSX1_KO NULL
-#define OPTION_VAL_C_BIOS_MSX1_EU_KO NULL
-#define OPTION_VAL_C_BIOS_MSX1_JP_KO NULL
+#define OPTION_VAL_C_BIOS_MSX1_EU_KO "C-BIOS MSX1 (유럽)"
+#define OPTION_VAL_C_BIOS_MSX1_JP_KO "C-BIOS MSX1 (일본)"
 #define OPTION_VAL_C_BIOS_MSX2_KO NULL
-#define OPTION_VAL_C_BIOS_MSX2_EU_KO NULL
-#define OPTION_VAL_C_BIOS_MSX2_JP_KO NULL
+#define OPTION_VAL_C_BIOS_MSX2_EU_KO "C-BIOS MSX2 (유럽)"
+#define OPTION_VAL_C_BIOS_MSX2_JP_KO "C-BIOS MSX2 (일본)"
 #define OPTION_VAL_C_BIOS_MSX2_OPENMSX_MACHINE_KO NULL
-#define OPTION_VAL_C_BIOS_MSX2_EU_OPENMSX_MACHINE_KO NULL
-#define OPTION_VAL_C_BIOS_MSX2_JP_OPENMSX_MACHINE_KO NULL
-#define OPTION_VAL_PHILIPS_VG_8020_KO NULL
-#define OPTION_VAL_SONY_HB_75P_KO NULL
-#define OPTION_VAL_TOSHIBA_HX_10_KO NULL
-#define OPTION_VAL_YAMAHA_CX5M_KO NULL
-#define OPTION_VAL_PHILIPS_NMS_8245_KO NULL
-#define OPTION_VAL_PHILIPS_NMS_8250_KO NULL
-#define OPTION_VAL_SONY_HB_F700P_KO NULL
-#define OPTION_VAL_SONY_HB_F1XD_KO NULL
-#define OPTION_VAL_SONY_HB_F1XV_KO NULL
-#define OPTION_VAL_PANASONIC_FS_A1WSX_KO NULL
-#define OPTION_VAL_PANASONIC_FS_A1ST_KO NULL
-#define OPTION_VAL_PANASONIC_FS_A1GT_KO NULL
+#define OPTION_VAL_C_BIOS_MSX2_EU_OPENMSX_MACHINE_KO "C-BIOS MSX2+ (유럽)"
+#define OPTION_VAL_C_BIOS_MSX2_JP_OPENMSX_MACHINE_KO "C-BIOS MSX2+ (일본)"
+#define OPTION_VAL_PHILIPS_VG_8020_KO "Philips VG-8020 (MSX1, 유럽)"
+#define OPTION_VAL_SONY_HB_75P_KO "Sony HB-75P (MSX1, 유럽)"
+#define OPTION_VAL_TOSHIBA_HX_10_KO "Toshiba HX-10 (MSX1, 영국)"
+#define OPTION_VAL_YAMAHA_CX5M_KO "Yamaha CX5M (MSX1, 유럽)"
+#define OPTION_VAL_PHILIPS_NMS_8245_KO "Philips NMS 8245 (MSX2, 유럽)"
+#define OPTION_VAL_PHILIPS_NMS_8250_KO "Philips NMS 8250 (MSX2, 유럽)"
+#define OPTION_VAL_SONY_HB_F700P_KO "Sony HB-F700P (MSX2, 유럽)"
+#define OPTION_VAL_SONY_HB_F1XD_KO "Sony HB-F1XD (MSX2, 일본)"
+#define OPTION_VAL_SONY_HB_F1XV_KO "Sony HB-F1XV (MSX2+, 일본)"
+#define OPTION_VAL_PANASONIC_FS_A1WSX_KO "Panasonic FS-A1WSX (MSX2+, 일본)"
+#define OPTION_VAL_PANASONIC_FS_A1ST_KO "Panasonic FS-A1ST (turbo R, 일본)"
+#define OPTION_VAL_PANASONIC_FS_A1GT_KO "Panasonic FS-A1GT (turbo R, 일본)"
 #define OPENMSX_SCALE_LABEL_KO "해상도"
-#define OPENMSX_SCALE_INFO_0_KO NULL
+#define OPENMSX_SCALE_INFO_0_KO "openMSX가 테두리를 포함하여 화면을 그릴 크기로, 320x240의 배수입니다. 자동으로 설정 시 화면 모드에 따라, 256픽셀 너비의 모드에서는 1배, 512픽셀 너비의 와이드 및 인터레이스 모드에서는 2배를 사용합니다."
 #define OPTION_VAL_AUTO_KO "자동"
-#define OPTION_VAL_1_KO NULL
-#define OPTION_VAL_2_KO NULL
-#define OPTION_VAL_3_KO NULL
-#define OPTION_VAL_4_KO NULL
-#define OPENMSX_VIDEO_OUTPUT_LABEL_KO NULL
-#define OPENMSX_VIDEO_OUTPUT_INFO_0_KO NULL
+#define OPTION_VAL_1_KO "1배 (320x240)"
+#define OPTION_VAL_2_KO "2배 (640x480)"
+#define OPTION_VAL_3_KO "3배 (960x720)"
+#define OPTION_VAL_4_KO "4배 (1280x960)"
+#define OPENMSX_VIDEO_OUTPUT_LABEL_KO "비디오 출력 (재시작 필요)"
+#define OPENMSX_VIDEO_OUTPUT_INFO_0_KO "소프트웨어는 비디오 드라이버에 관계없이 RetroArch에 화면을 픽셀 그대로 전달합니다. OpenGL은 RetroArch의 OpenGL 컨텍스트(gl 또는 glcore 비디오 드라이버 사용 시)를 통해 화면을 그리며, openMSX의 자체 스케일러와 효과가 적용됩니다."
 #define OPTION_VAL_SOFTWARE_KO "소프트웨어"
 #define OPTION_VAL_OPENGL_KO NULL
 #define OPENMSX_CROP_OVERSCAN_LABEL_KO "오버스캔 잘라내기"
-#define OPENMSX_CROP_OVERSCAN_INFO_0_KO NULL
-#define OPENMSX_PIXEL_ASPECT_LABEL_KO NULL
-#define OPENMSX_PIXEL_ASPECT_INFO_0_KO NULL
+#define OPENMSX_CROP_OVERSCAN_INFO_0_KO "테두리를 제외하고 MSX가 사용하는 부분만 표시합니다. 크기는 화면 모드를 따릅니다."
+#define OPENMSX_PIXEL_ASPECT_LABEL_KO "픽셀 종횡비"
+#define OPENMSX_PIXEL_ASPECT_INFO_0_KO "TV: openMSX와 동일하게, 화면이 TV에서처럼 표시됩니다. 정사각형: 모든 픽셀이 동일한 너비와 높이로 표시됩니다."
 #define OPTION_VAL_TV_KO NULL
-#define OPTION_VAL_SQUARE_KO NULL
-#define OPENMSX_EXT1_LABEL_KO NULL
-#define OPENMSX_EXT1_INFO_0_KO NULL
+#define OPTION_VAL_SQUARE_KO "정사각형"
+#define OPENMSX_EXT1_LABEL_KO "확장 1 (재시작 필요)"
+#define OPENMSX_EXT1_INFO_0_KO "openMSX의 -ext와 같은 설정으로, 빈 슬롯에 장착될 카트리지 또는 장치입니다. 일부는 <system>/openmsx/share/systemroms에 필요한 ROM 파일이 있어야 합니다."
 #define OPTION_VAL_NONE_KO "없음"
-#define OPTION_VAL_2ND_PSG_KO NULL
+#define OPTION_VAL_2ND_PSG_KO "2번째 PSG"
 #define OPTION_VAL_ADVRAM_KO NULL
 #define OPTION_VAL_MEGARAM_2MB_KO NULL
 #define OPTION_VAL_ASCII_MSX_DOS2_KO NULL
@@ -39972,7 +39972,7 @@ struct retro_core_options_v2 options_ja = {
 #define OPTION_VAL_FAC_MIDI_INTERFACE_KO NULL
 #define OPTION_VAL_RS232_KO NULL
 #define OPTION_VAL_AUDIO_KO NULL
-#define OPTION_VAL_AUDIO2_KO NULL
+#define OPTION_VAL_AUDIO2_KO "Generic MSX-AUDIO 2 (다른 포트)"
 #define OPTION_VAL_GRADIENTE_CT_80E_KO NULL
 #define OPTION_VAL_ASCII16_X_MAPPER_XL_KO NULL
 #define OPTION_VAL_HIRESTIMER_KO NULL
@@ -40063,15 +40063,15 @@ struct retro_core_options_v2 options_ja = {
 #define OPTION_VAL_YAMAHA_SFG_01_KO NULL
 #define OPTION_VAL_YAMAHA_SKW_05_EMBEDDED_KO NULL
 #define OPTION_VAL_YAMAHA_SKW_01_KO NULL
-#define OPENMSX_EXT2_LABEL_KO NULL
-#define OPENMSX_EXT3_LABEL_KO NULL
-#define OPENMSX_EXT4_LABEL_KO NULL
-#define OPENMSX_EXT5_LABEL_KO NULL
-#define OPENMSX_EXT6_LABEL_KO NULL
-#define OPENMSX_EXT7_LABEL_KO NULL
-#define OPENMSX_EXT8_LABEL_KO NULL
-#define OPENMSX_EXT9_LABEL_KO NULL
-#define OPENMSX_EXT10_LABEL_KO NULL
+#define OPENMSX_EXT2_LABEL_KO "확장 2 (재시작 필요)"
+#define OPENMSX_EXT3_LABEL_KO "확장 3 (재시작 필요)"
+#define OPENMSX_EXT4_LABEL_KO "확장 4 (재시작 필요)"
+#define OPENMSX_EXT5_LABEL_KO "확장 5 (재시작 필요)"
+#define OPENMSX_EXT6_LABEL_KO "확장 6 (재시작 필요)"
+#define OPENMSX_EXT7_LABEL_KO "확장 7 (재시작 필요)"
+#define OPENMSX_EXT8_LABEL_KO "확장 8 (재시작 필요)"
+#define OPENMSX_EXT9_LABEL_KO "확장 9 (재시작 필요)"
+#define OPENMSX_EXT10_LABEL_KO "확장 10 (재시작 필요)"
 
 struct retro_core_option_v2_category option_cats_ko[] = {
     {"system", CATEGORY_SYSTEM_LABEL_KO, CATEGORY_SYSTEM_INFO_0_KO},
