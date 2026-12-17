@@ -64426,7 +64426,7 @@ struct retro_core_options_v2 options_val = {
 /* RETRO_LANGUAGE_VN */
 
 #define CATEGORY_SYSTEM_LABEL_VN "Hệ thống"
-#define CATEGORY_SYSTEM_INFO_0_VN "Máy MSX và các hộp trò chơi được lắp vào các khe cắm của máy. Các thay đổi sẽ có hiệu lực khi nội dung được nạp lại."
+#define CATEGORY_SYSTEM_INFO_0_VN "Máy MSX và các hộp trò chơi được lắp vào các Vị trí cắm của máy. Các thay đổi sẽ có hiệu lực khi nội dung được nạp lại."
 #define CATEGORY_VIDEO_LABEL_VN NULL
 #define CATEGORY_VIDEO_INFO_0_VN "Kích thước hình ảnh và phần viền xung quanh."
 #define OPENMSX_MACHINE_LABEL_VN "Máy (Khởi động lại)"
@@ -64461,7 +64461,7 @@ struct retro_core_options_v2 options_val = {
 #define OPTION_VAL_3_VN NULL
 #define OPTION_VAL_4_VN NULL
 #define OPENMSX_VIDEO_OUTPUT_LABEL_VN "Phương thức xuất hình ảnh (Khởi động lại)"
-#define OPENMSX_VIDEO_OUTPUT_INFO_0_VN "Phần mềm gửi hình ảnh dưới dạng các điểm ảnh đến RetroArch, tương thích với mọi trình điều khiển hình ảnh. OpenGL vẽ hình ảnh thông qua ngữ cảnh OpenGL của RetroArch (trình điều khiển hình ảnh gl hoặc glcore), sử dụng các bộ lọc tăng cường hình ảnh và hiệu ứng riêng của openMSX."
+#define OPENMSX_VIDEO_OUTPUT_INFO_0_VN "Phần mềm gửi hình ảnh dưới dạng các điểm ảnh đến RetroArch, tương thích với mọi Driver hình ảnh. OpenGL vẽ hình ảnh thông qua điều khiển OpenGL của RetroArch (Driver hình ảnh gl hoặc glcore), sử dụng các bộ lọc tăng cường hình ảnh và hiệu ứng riêng của openMSX."
 #define OPTION_VAL_SOFTWARE_VN "Phần mềm"
 #define OPTION_VAL_OPENGL_VN NULL
 #define OPENMSX_CROP_OVERSCAN_LABEL_VN "Cắt vùng dư màn hình"
@@ -64470,8 +64470,8 @@ struct retro_core_options_v2 options_val = {
 #define OPENMSX_PIXEL_ASPECT_INFO_0_VN "TV: hình ảnh có chiều rộng giống như khi hiển thị trên TV theo cách openMSX mô phỏng. Vuông: mỗi điểm ảnh có chiều rộng bằng chiều cao."
 #define OPTION_VAL_TV_VN NULL
 #define OPTION_VAL_SQUARE_VN "Vuông"
-#define OPENMSX_EXT1_LABEL_VN "Khe mở rộng 1 (Khởi động lại)"
-#define OPENMSX_EXT1_INFO_0_VN "Một hộp băng trò chơi hoặc thiết bị được gắn vào khe cắm còn trống, tương tự tùy chọn -ext của openMSX. Một số thiết bị yêu cầu tệp ROM của chúng phải nằm trong <system>/openmsx/share/systemroms."
+#define OPENMSX_EXT1_LABEL_VN "Vị trí mở rộng 1 (Khởi động lại)"
+#define OPENMSX_EXT1_INFO_0_VN "Một hộp băng trò chơi hoặc thiết bị được gắn vào Vị trí cắm còn trống, tương tự tùy chọn -ext của openMSX. Một số thiết bị yêu cầu tệp ROM của chúng phải nằm trong <system>/openmsx/share/systemroms."
 #define OPTION_VAL_NONE_VN "Không"
 #define OPTION_VAL_2ND_PSG_VN "PSG thứ hai"
 #define OPTION_VAL_ADVRAM_VN NULL
@@ -64558,7 +64558,7 @@ struct retro_core_options_v2 options_val = {
 #define OPTION_VAL_SANYO_MRS_001_VN "Bộ giao tiếp RS-232C MSX Sanyo MRS-001"
 #define OPTION_VAL_SHARP_HB_4000_VN "Bộ mở rộng 80 cột Sharp HB-4000"
 #define OPTION_VAL_SHARP_HB_3600_VN "Bộ điều khiển ổ đĩa kép Sharp HB-3600"
-#define OPTION_VAL_SLOTEXPANDER_VN "Bộ mở rộng khe cắm"
+#define OPTION_VAL_SLOTEXPANDER_VN "Bộ mở rộng Vị trí cắm"
 #define OPTION_VAL_BEER_IDE_VN NULL
 #define OPTION_VAL_SONY_HBD_20W_VN "Ổ đĩa mềm siêu nhỏ 2DD Sony HBD-20W"
 #define OPTION_VAL_SONY_HBD_F1_VN "Ổ đĩa mềm siêu nhỏ 2DD Sony HBD-F1"
