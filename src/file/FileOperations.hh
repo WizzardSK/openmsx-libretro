@@ -6,6 +6,8 @@
 #include "unistdp.hh" // needed for mode_t definition when building with VC++
 #include "zstring_view.hh"
 
+#include <cstdint>
+#include <cstdio>
 #include <fstream>
 #include <memory>
 #include <optional>
@@ -82,6 +84,18 @@ namespace openmsx::FileOperations {
 	  *         On error the global variable 'errno' is filled in (see
 	  *         man fopen for details). */
 	[[nodiscard]] FILE_t openFile(zstring_view filename, zstring_view mode);
+
+	/** Paths with a scheme ("saf://..." from Android's storage access)
+	  * that only a libretro frontend opens, through its VFS: the core sets
+	  * this, and openFile, getStat and isAbsolutePath take such paths
+	  * through it. Unset, they are paths like any other. */
+	struct FrontendFiles {
+		FILE* (*open)(const char* path, const char* mode);
+		// false when there is nothing at the path
+		bool (*stat)(const char* path, bool* isDirectory, uint64_t* size);
+	};
+	extern const FrontendFiles* frontendFiles;
+	[[nodiscard]] bool isFrontendPath(std::string_view path);
 
 	/**
 	 * Open an ofstream in a platform-independent manner

@@ -33,6 +33,20 @@ MappedFileImpl::MappedFileImpl(LocalFile& file, size_t extra, bool is_const)
 	sz = fileSize + extra;
 
 #if HAVE_MMAP
+	// A frontend's file (FileOperations::frontendFiles) has no descriptor
+	// to map: read, as without mmap() below (the mapping is private, so
+	// the same to the reader)
+	if (file.getFD() < 0) {
+		ptr = malloc(sz);
+		alloc = true;
+		auto oldPosition = file.getPos();
+		file.seek(0);
+		file.read({static_cast<uint8_t*>(ptr), fileSize});
+		file.seek(oldPosition);
+		memset(static_cast<uint8_t*>(ptr) + fileSize, 0, extra);
+		return;
+	}
+
 	// Step 0: empty file (cannot be mmap()'ed).
 	if (fileSize == 0) {
 		ptr = calloc(extra, 1);

@@ -16,6 +16,7 @@
 #include <cassert>
 #include <cerrno>
 #include <cstdlib>
+#include <cstring>
 #include <filesystem>
 #include <format>
 #include <iterator>
@@ -194,8 +195,27 @@ int deleteRecursive(zstring_view path)
 	return ec ? -1 : 0;
 }
 
+const FrontendFiles* frontendFiles = nullptr;
+
+bool isFrontendPath(std::string_view path)
+{
+	if (!frontendFiles || path.empty()) return false;
+	// an RFC 3986 scheme followed by "://"
+	auto alpha = [](char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); };
+	if (!alpha(path[0])) return false;
+	size_t i = 1;
+	while (i < path.size() && (alpha(path[i]) || (path[i] >= '0' && path[i] <= '9') ||
+	                           path[i] == '+' || path[i] == '-' || path[i] == '.')) {
+		++i;
+	}
+	return path.substr(i).starts_with("://");
+}
+
 FILE_t openFile(zstring_view filename, zstring_view mode)
 {
+	if (isFrontendPath(filename)) {
+		return FILE_t(frontendFiles->open(filename.c_str(), mode.c_str()));
+	}
 	// Mode must contain a 'b' character. On unix this doesn't make any
 	// difference. But on windows this is required to open the file
 	// in binary mode.
@@ -371,6 +391,7 @@ std::string getAbsolutePath(std::string_view path)
 bool isAbsolutePath(std::string_view path)
 {
 	if (isUNCPath(path)) return true;
+	if (isFrontendPath(path)) return true;
 #ifdef _WIN32
 	if ((path.size() >= 3) && (path[1] == ':') && (path[2] == one_of('/', '\\'))) {
 		char drive = tolower(path[0]);
@@ -551,6 +572,19 @@ std::optional<Stat> getStat(zstring_view filename)
 {
 	std::optional<Stat> st;
 	st.emplace(); // allocate relatively large 'struct stat' in the return slot
+
+	if (isFrontendPath(filename)) {
+		bool isDirectory = false;
+		uint64_t size = 0;
+		if (!frontendFiles->stat(filename.c_str(), &isDirectory, &size)) {
+			st.reset();
+			return st;
+		}
+		memset(&*st, 0, sizeof(*st));
+		st->st_mode = isDirectory ? (S_IFDIR | 0555) : (S_IFREG | 0644);
+		st->st_size = decltype(st->st_size)(size);
+		return st;
+	}
 
 #ifdef _WIN32
 	std::string filename2(filename);

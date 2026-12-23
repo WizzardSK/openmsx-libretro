@@ -9,6 +9,7 @@
 #include "LibretroShare.hh"
 #include "LibretroSoundDriver.hh"
 #include "LibretroVideoSystem.hh"
+#include "LibretroVfs.hh"
 
 #include "CommandLineParser.hh"
 #include "DeltaBlock.hh"
@@ -60,6 +61,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
+#include <sstream>
 #include <map>
 #include <memory>
 #include <span>
@@ -204,11 +206,17 @@ bool isDiskImage(const std::string& path)
 std::vector<std::string> readM3u(const std::string& path)
 {
 	std::vector<std::string> result;
-	std::ifstream file(path);
+	// FileOperations::openFile: a frontend's path (saf://) too
+	auto file = FileOperations::openFile(path, "rb");
+	if (!file) return result;
+	std::string text;
+	char chunk[4096];
+	for (size_t n; (n = fread(chunk, 1, sizeof(chunk), file.get())) > 0;) text.append(chunk, n);
+	std::istringstream lines(text);
 	auto slash = path.find_last_of("/\\");
 	std::string dir = slash == std::string::npos ? "" : path.substr(0, slash + 1);
 	std::string line;
-	while (std::getline(file, line)) {
+	while (std::getline(lines, line)) {
 		while (!line.empty() && (line.back() == '\r' || line.back() == ' ')) line.pop_back();
 		if (line.empty() || line[0] == '#') continue;
 		bool absolute = line[0] == '/' || line[0] == '\\' || (line.size() > 1 && line[1] == ':');
@@ -1326,6 +1334,9 @@ RETRO_API void retro_set_environment(retro_environment_t cb)
 	if (cb(RETRO_ENVIRONMENT_GET_LOG_INTERFACE, &logging)) {
 		log_cb = logging.log;
 	}
+	// content at a path only RetroArch opens (Android's saf://) is read
+	// through its VFS
+	openmsxVfsInit(cb);
 	setControllerInfo();
 	setCoreOptions();
 	setDiskControl();

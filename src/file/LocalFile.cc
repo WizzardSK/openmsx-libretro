@@ -78,7 +78,9 @@ LocalFile::LocalFile(zstring_view filename, const char* mode)
 void LocalFile::preCacheFile()
 {
 #ifdef __unix__
-	// Prefetch first 1 MB (POSIX_FADV_WILLNEED is a non-blocking hint)
+	// Prefetch first 1 MB (POSIX_FADV_WILLNEED is a non-blocking hint);
+	// a frontend's file (FileOperations::frontendFiles) has no descriptor
+	if (getFD() < 0) return;
 	off_t prefetch_size = 1024 * 1024;
 	posix_fadvise(fileno(file.get()), 0, prefetch_size, POSIX_FADV_WILLNEED);
 #endif
@@ -112,6 +114,18 @@ MappedFileImpl LocalFile::mmap(size_t extra, bool is_const)
 
 size_t LocalFile::getSize()
 {
+	if (getFD() < 0) {
+		// a frontend's file (FileOperations::frontendFiles): no
+		// descriptor to fstat, so the size is the end's position
+		auto pos = ftell(file.get());
+		if (fseek(file.get(), 0, SEEK_END) != 0) {
+			throw FileException("Cannot get file size");
+		}
+		auto size = ftell(file.get());
+		fseek(file.get(), pos, SEEK_SET);
+		if (size < 0) throw FileException("Cannot get file size");
+		return size_t(size);
+	}
 #ifdef _WIN32
 	// Normal fstat compiles but doesn't seem to be working the same
 	// as on POSIX, regarding size support.
@@ -154,7 +168,7 @@ size_t LocalFile::getPos()
 void LocalFile::truncate(size_t size)
 {
 	int fd = fileno(file.get());
-	if (ftruncate(fd, narrow_cast<off_t>(size))) {
+	if (fd < 0 || ftruncate(fd, narrow_cast<off_t>(size))) {
 		throw FileException("Error truncating file");
 	}
 }
@@ -177,6 +191,8 @@ bool LocalFile::isReadOnly() const
 
 time_t LocalFile::getModificationDate()
 {
+	// a frontend's file (FileOperations::frontendFiles) has no date
+	if (getFD() < 0) return 0;
 #ifdef _WIN32
 	// Normal fstat compiles but doesn't seem to be working the same
 	// as on POSIX, regarding size support.
